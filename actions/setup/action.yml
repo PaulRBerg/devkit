@@ -135,6 +135,7 @@ runs:
       id: node-cache
       with:
         package-manager: ${{ steps.detect-pm.outputs.package-manager }}
+        restore-other-lockfiles: ${{ inputs.save-cache != 'true' }}
 
     - name: Install the Node.js dependencies
       env:

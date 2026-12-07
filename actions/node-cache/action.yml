@@ -9,6 +9,10 @@ inputs:
   package-manager:
     description: Package manager to cache for (bun, npm, or pnpm)
     required: true
+  restore-other-lockfiles:
+    default: "true"
+    description: If false, never restores a cache that was saved for another lockfile. Set it in the job that saves the cache.
+    required: false
 
 outputs:
   cache-key:
@@ -77,6 +81,8 @@ runs:
           }}
         path: ${{ steps.resolve-cache-path.outputs.cache-path }}
         # Allow fallback reuse across config-only changes before falling back to any cache for the package manager.
+        # The job that saves the cache skips the last fallback: the packages of another lockfile would be saved
+        # again with the new ones, and the cache would grow with every lockfile change.
         restore-keys: |
           ${{
             format(
@@ -87,4 +93,7 @@ runs:
               hashFiles('**/bun.lock', '**/package-lock.json', '**/pnpm-lock.yaml') || 'no-lockfile'
             )
           }}
-          ${{ format('node-deps-{0}-{1}-{2}-', runner.os, runner.arch, inputs.package-manager) }}
+          ${{
+            inputs.restore-other-lockfiles == 'true' &&
+            format('node-deps-{0}-{1}-{2}-', runner.os, runner.arch, inputs.package-manager) || ''
+          }}

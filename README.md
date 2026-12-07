@@ -156,7 +156,8 @@ Reusable composite actions for GitHub CI workflows.
 ```
 
 Dependency caching stores only the package-manager cache, not `node_modules`. Set `save-cache: true` in at most one
-parallel job to publish a refreshed cache.
+parallel job to publish a refreshed cache. That job never restores the cache of another lockfile, so that the saved
+cache holds only the packages the current lockfile needs.
 
 ## 🍴 Fork
 
