@@ -8,6 +8,12 @@ This package does not follow [Semantic Versioning](https://semver.org/spec/v2.0.
 pragmatically: any release may include breaking changes regardless of the version number, and the major version is not
 reserved for breaking changes. Review the changelog before upgrading.
 
+## [1.2.1] - 2026-12-07
+
+### Fixed
+
+- Stop the dependency cache of the `setup` action from growing with every lockfile change
+
 ## [1.2.0] - 2026-10-28
 
 ### Changed
@@ -27,6 +33,7 @@ reserved for breaking changes. Review the changelog before upgrading.
 - Count CSV/TSV validation errors with the report's TSV delimiter
 - Make shell formatting portable in CI
 
+[1.2.1]: https://github.com/PaulRBerg/devkit/releases/tag/v1.2.1
 [1.2.0]: https://github.com/PaulRBerg/devkit/releases/tag/v1.2.0
 
 ## [1.1.1] - 2026-10-07
