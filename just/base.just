@@ -22,11 +22,11 @@ GLOBS_PRETTIER := "\"**/*.{md,mdx,yaml,yml}\""
 
 # Clean files
 [no-cd]
-clean:
+@clean:
     just _clean ".DS_Store"
 
 [no-cd]
-_clean +globs:
+@_clean +globs:
     nlx del-cli "{{ globs }}"
 
 # Clear node_modules recursively
@@ -135,7 +135,7 @@ alias pw := prettier-write
 # Type check with TypeScript (tsc)
 [group("checks"), no-cd]
 [arg("project", long, short, help="Path to tsconfig.json")]
-type-check project="tsconfig.json":
+@type-check project="tsconfig.json":
     na tsc --noEmit --project {{ project }}
 alias tc := type-check
 alias tsc-check := type-check

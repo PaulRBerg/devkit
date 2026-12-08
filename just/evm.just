@@ -28,30 +28,30 @@ GLOBS_SOLIDITY := "{scripts,src,tests}/**/*.sol"
 # ---------------------------------------------------------------------------- #
 
 # Clean directories and files
-clean globs=GLOBS_CLEAN:
+@clean globs=GLOBS_CLEAN:
     {{ nlx }} del-cli {{ globs }}
 alias c := clean
 
 # Clear node_modules recursively
-clean-modules:
+@clean-modules:
     just base::clean-modules
 
 # Run all code checks
-full-check:
+@full-check:
     just solhint-check
     just fmt-check
     just prettier-check
 alias fc := full-check
 
 # Run all code fixes
-full-write:
+@full-write:
     just solhint-write
     just fmt-write
     just prettier-write
 alias fw := full-write
 
 # Install the Node.js dependencies
-install *args:
+@install *args:
     just base::install {{ args }}
 alias i := install
 
@@ -66,12 +66,12 @@ alias pc := prettier-check
 alias pw := prettier-write
 
 # Check code with Solhint
-solhint-check globs=GLOBS_SOLIDITY:
+@solhint-check globs=GLOBS_SOLIDITY:
     {{ na }} solhint --cache "{{ globs }}"
 alias sc := solhint-check
 
 # Fix code with Solhint
-solhint-write globs=GLOBS_SOLIDITY:
+@solhint-write globs=GLOBS_SOLIDITY:
     {{ na }} solhint --cache --fix --noPrompt "{{ globs }}"
 alias sw := solhint-write
 
@@ -81,13 +81,13 @@ alias sw := solhint-write
 
 # Build contracts
 [group("foundry")]
-build:
+@build:
     {{ forge }} build
 alias b := build
 
 # Build using optimized profile with optional arguments
 [group("foundry")]
-build-optimized *args:
+@build-optimized *args:
     FOUNDRY_PROFILE=optimized \
         {{ forge }} build --extra-output-files metadata {{ args }}
 alias bo := build-optimized
@@ -106,40 +106,40 @@ alias cov := coverage
 
 # Check code with Forge formatter
 [group("foundry")]
-fmt-check:
+@fmt-check:
     {{ forge }} fmt --check
 
 # Fix code with Forge formatter
 [group("foundry")]
-fmt-write:
+@fmt-write:
     {{ forge }} fmt
 
 # Performs a gas report
 [group("foundry")]
-gas-report:
+@gas-report:
     {{ forge }} test --gas-report
 alias gr := gas-report
 
 # Run tests with optional arguments
 [group("foundry")]
-test *args:
+@test *args:
     {{ forge }} test {{ args }}
 alias t := test
 
 # Run Bulloak checks
 [group("foundry")]
-test-bulloak:
+@test-bulloak:
     bulloak check --skip-modifiers "./tests/**/*.tree"
 alias tb := test-bulloak
 
 # Run tests using lite profile (skips fork tests by default)
 [group("foundry")]
-test-lite *args="--nmt testFork":
+@test-lite *args="--nmt testFork":
     FOUNDRY_PROFILE=lite {{ forge }} test {{ args }}
 alias tl := test-lite
 
 # Run tests using optimized profile
 [group("foundry")]
-test-optimized: build-optimized
+@test-optimized: build-optimized
     FOUNDRY_PROFILE=test-optimized {{ forge }} test
 alias to := test-optimized

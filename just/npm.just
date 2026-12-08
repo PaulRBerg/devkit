@@ -17,19 +17,19 @@ npm := require("npm")
 # Publish the npm package, e.g. v1.0.0
 [group("publish")]
 [arg("tag", long, value="true")]
-publish tag="false" *args:
+@publish tag="false" *args:
   npm publish {{ args }}
-  @{{ if tag == "true" { "just tag $(jq -r '.version' package.json)" } else { "true" } }}
+  {{ if tag == "true" { "just tag $(jq -r '.version' package.json)" } else { "true" } }}
 
 # Publish using the `beta` tag, e.g. v1.0.0-beta.1
 [group("publish")]
-publish-beta *args:
-  @just check-beta-version
+@publish-beta *args:
+  just check-beta-version
   npm publish --tag beta {{ args }}
 
 # Tag the new version
 [group("publish")]
-tag *version:
+@tag *version:
   git tag -am "{{ version }}" {{ version }}
   git push origin --tags
 
@@ -40,7 +40,7 @@ tag *version:
 
 # Check that package.json version includes -beta.x suffix
 [private, script("bash")]
-@check-beta-version:
+check-beta-version:
   # Extract version from package.json using jq for reliable JSON parsing
   version=$(jq -r '.version' package.json)
 
