@@ -27,8 +27,11 @@ function run(command, args, cwd, expectedStatus = 0) {
   return `${result.stdout}${result.stderr}`;
 }
 
-const [packed] = JSON.parse(
-  run("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", temporary], repository),
+// npm 12 prints an object keyed by package name. Earlier versions print an array.
+const [packed] = Object.values(
+  JSON.parse(
+    run("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", temporary], repository),
+  ),
 );
 const consumer = join(temporary, "consumer");
 mkdirSync(consumer);
