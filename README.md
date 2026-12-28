@@ -43,6 +43,26 @@ The presets also compose with Ultracite 8.1.0's `biome/core`, `biome/react`, and
 first and Devkit afterward so Devkit's overrides apply. The UI preset supports React Compiler callbacks and leaves
 Tailwind class ordering to ESLint's project configuration.
 
+### ESLint
+
+The plugin requires `eslint` 10 or later. Add it to your `eslint.config.ts`:
+
+```typescript
+import devkit from "@prb/devkit/eslint";
+
+export default [
+  {
+    files: ["**/*.{ts,tsx}"],
+    plugins: { devkit },
+    rules: { "devkit/no-classname-concatenation": "error" },
+  },
+];
+```
+
+`no-classname-concatenation` rejects CSS classes built with `+` or template interpolation. Tailwind scans source text
+for complete class tokens, so a class such as `` `text-${tone}` `` silently gets no CSS. The rule follows values through
+local variables, functions, object maps, `clsx`/`cn`/`cx`/`twJoin`/`twMerge` inputs, and `tailwind-variants` options.
+
 ### Prettier
 
 Reference the Prettier config in your `package.json`:
@@ -136,6 +156,7 @@ Available modules:
 | Tool        | Config File/Directory                    |
 | ----------- | ---------------------------------------- |
 | 🔍 Biome    | [`biome/`](./biome/)                     |
+| 🚨 ESLint   | [`eslint/`](./eslint/)                   |
 | 🛠 Just      | [`just/`](./just/)                       |
 | ✨ Prettier | [`.prettierrc.json`](./.prettierrc.json) |
 | 📦 TSConfig | [`tsconfig/`](./tsconfig/)               |
